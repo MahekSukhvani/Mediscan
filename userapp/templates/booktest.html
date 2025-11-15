@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="pt-24 bg-gray-900 min-h-screen font-[Poppins]">
+
+  <section class="py-16 px-6 max-w-3xl mx-auto">
+    <h2 class="text-3xl font-semibold text-green-400 mb-8 text-center">Book {{ test_name }}</h2>
+
+    <div class="bg-gray-800 rounded-2xl shadow-lg p-8">
+      <form method="POST" class="space-y-5">
+        {% csrf_token %}
+
+        <!-- User fields -->
+        <input type="text" name="fullname" placeholder="Full Name" class="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-white focus:ring-2 focus:ring-green-500" required>
+        <input type="email" name="email" placeholder="Email" class="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-white focus:ring-2 focus:ring-green-500" required>
+        <input type="tel" name="phone" placeholder="Phone Number" class="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-white focus:ring-2 focus:ring-green-500" required>
+        <input type="date" name="date" class="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-white focus:ring-2 focus:ring-green-500" required>
+        <textarea name="address" rows="3" placeholder="Address for home collection" class="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-white focus:ring-2 focus:ring-green-500" required></textarea>
+
+        <!-- Hidden fields for test info -->
+        <input type="hidden" name="test_name" value="{{ test_name }}">
+        <input type="hidden" name="test_price" value="{{ test_price }}">
+
+        <!-- Display test info -->
+        <h4 class="font-semibold text-green-400">Test: {{ test_name }}</h4>
+        <h4 class="font-semibold text-green-400">Price: {{ test_price }}</h4>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-green-500 to-green-700 text-white py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+          Confirm Booking
+        </button>
+      </form>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

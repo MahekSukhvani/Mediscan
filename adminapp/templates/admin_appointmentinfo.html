@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mediscan Appointment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-gray-900 via-gray-800 to-black text-white">
+
+  <!-- Top Navbar -->
+  <header class="relative flex items-center justify-between bg-[#111]/90 backdrop-blur-md px-6 py-4 shadow-md sticky top-0 z-50 border-b border-gray-800">
+  
+  <!-- Left: Admin title -->
+  <div class="flex items-center gap-6 z-10">
+    <h1 class="text-2xl font-bold text-green-400">MediScan Admin Panel</h1>
+  </div>
+
+  <!-- Center: Navigation links -->
+  <nav class="absolute left-1/2 transform -translate-x-1/2 flex gap-4 z-10">
+    <a href="#" class="px-3 py-2 rounded-md hover:bg-green-700 transition">🏠 Dashboard</a>
+    <a href="/adminapp/admin_userdata" class="px-3 py-2 rounded-md hover:bg-green-700 transition">👤 Users</a>
+    <a href="/adminapp/admin_appointmentinfo" class="px-3 py-2 rounded-md hover:bg-green-700 transition">📝 Appointments</a>
+  </nav>
+
+  <!-- Right: Avatar & Logout -->
+   <div class="flex items-center gap-4 z-10">
+    <a href="/adminapp/adminlogout" 
+      class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md transition font-medium text-center block">
+      Logout
+    </a>
+  </div>
+</header>
+
+  <!-- Page Content -->
+  <main class="flex-1 p-6">
+    <div class="w-full max-w-7xl mx-auto bg-gray-900/80 backdrop-blur-md border border-gray-700 rounded-2xl shadow-lg p-6">
+
+      <header class="mb-6 flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-green-400">Booked Appointment data</h1>
+        
+      </header>
+
+      <div class="overflow-x-auto w-full">
+        <table  class="min-w-[1200px] w-full text-left border-collapse text-gray-300">
+          <thead>
+            <tr class="bg-green-600 text-white">
+              <th class="py-3 px-4">ID</th>
+              <th class="py-3 px-4">Fullname</th>
+              <th class="py-3 px-4">Email</th>
+              <th class="py-3 px-4">Phone</th>
+              <th class="py-3 px-4">Date</th>
+              <th class="py-3 px-4">Address</th>
+              <th class="py-3 px-4">Test Name</th>
+              <th class="py-3 px-4">Test Price</th>
+              <th class="py-3 px-4">Actions</th>
+            </tr>
+          </thead>
+
+          <tbody class="divide-y divide-gray-700">
+            {% for i in appo %}
+            <tr class="hover:bg-gray-800 transition">
+              <td class="py-3 px-4">{{i.id}}</td>
+              <td class="py-3 px-4">{{i.fullname}}</td>
+              <td class="py-3 px-4">{{i.email}}</td>
+              <td class="py-3 px-4">{{i.phone}}</td>
+              <td class="py-3 px-4">{{i.date}}</td>
+              <td class="py-3 px-4">{{i.address}}</td>
+              <td class="py-3 px-4">{{i.test_name}}</td>
+              <td class="py-3 px-4">{{i.test_price}}</td>
+              <td class="py-3 px-4 flex gap-2">
+                {% if i.id in request.session.rejected_ids %}
+                <span class="px-3 py-1 bg-green-600 rounded text-white text-sm">Rejected</span>
+                {% else %}
+                <a href="{% url 'appointment_reject' i.id %}"
+                  class="px-3 py-1 bg-red-600 hover:bg-red-700 rounded text-white text-sm transition">
+                  Reject
+                </a>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-4 text-sm text-gray-500 border-t border-gray-700 w-full">
+    &copy; 2025 Admin Panel. Designed by <span class="text-green-400">Mahek Sukhvani</span> 💻
+  </footer>
+
+</body>
+</html>

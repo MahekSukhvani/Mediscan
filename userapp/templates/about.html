@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="pt-24 bg-gray-900 min-h-screen font-[Poppins] text-white">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <!-- Hero / Introduction -->
+        <div class="text-center mb-16 space-y-4">
+            <h1 class="text-5xl font-bold text-green-400">About MediScan</h1>
+            <p class="text-gray-300 text-lg max-w-3xl mx-auto">
+                At MediScan, we believe in accessible, reliable, and patient-centered healthcare. Our goal is to deliver accurate diagnostics, comprehensive medical guidance, and advanced home-collection services for a healthier future.
+            </p>
+        </div>
+
+        <!-- Vision & Mission -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16 items-center">
+            <!-- Text -->
+            <div class="space-y-6">
+                <h2 class="text-3xl font-semibold text-green-400">Our Vision</h2>
+                <p class="text-gray-300">
+                    To be the leading healthcare partner, trusted by patients for accurate diagnostics, expert guidance, and compassionate care.
+                </p>
+
+                <h2 class="text-3xl font-semibold text-green-400">Our Mission</h2>
+                <p class="text-gray-300">
+                    Deliver high-quality medical testing, personalized health solutions, and timely reports, leveraging cutting-edge technology and experienced professionals.
+                </p>
+            </div>
+
+            <!-- Medical Illustration (Stethoscope) -->
+            <div class="flex justify-center items-center">
+                <svg class="w-48 h-48 text-green-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Stethoscope illustration -->
+                    <circle cx="48" cy="16" r="8" stroke="currentColor" stroke-width="2"/>
+                    <path d="M48 24v20c0 4-4 8-8 8s-8-4-8-8V28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M32 28h-8c-4 0-8 4-8 8v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="16" cy="48" r="6" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Key Features / Services -->
+        <div class="mb-16">
+            <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Why Choose MediScan?</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col items-center text-center">
+                    <i class="fas fa-user-md text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-green-400 mb-2">Expert Doctors</h3>
+                    <p class="text-gray-300">Certified and experienced doctors in every specialty ensuring the highest standard of care.</p>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col items-center text-center">
+                    <i class="fas fa-flask text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-green-400 mb-2">Advanced Diagnostics</h3>
+                    <p class="text-gray-300">State-of-the-art lab equipment and technology for accurate and reliable test results.</p>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col items-center text-center">
+                    <i class="fas fa-home text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-green-400 mb-2">Home Collection</h3>
+                    <p class="text-gray-300">Convenient home sample collection services for safe and hassle-free testing.</p>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col items-center text-center">
+                    <i class="fas fa-file-medical-alt text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-green-400 mb-2">Quick Reports</h3>
+                    <p class="text-gray-300">Receive timely and detailed reports with easy access online or through our portal.</p>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col items-center text-center">
+                    <i class="fas fa-hand-holding-heart text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-green-400 mb-2">Patient Care</h3>
+                    <p class="text-gray-300">Compassionate guidance, personalized health recommendations, and continuous support for all patients.</p>
+                </div>
+
+                <div class="bg-gray-800 p-6 rounded-2xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col items-center text-center">
+                    <i class="fas fa-dollar-sign text-4xl text-green-400 mb-4"></i>
+                    <h3 class="text-2xl font-semibold text-green-400 mb-2">Affordable Pricing</h3>
+                    <p class="text-gray-300">Transparent and reasonable pricing without compromising quality or service.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experts & Technology Section -->
+        <div class="bg-gray-800 rounded-2xl p-12 shadow-lg flex flex-col lg:flex-row items-center gap-12">
+            <div class="lg:w-1/2 text-center lg:text-left space-y-4">
+                <h2 class="text-3xl font-bold text-green-400">Our Experts & Technology</h2>
+                <p class="text-gray-300">
+                    Our team of dedicated doctors and medical staff work hand-in-hand with advanced diagnostic technology to provide seamless healthcare. Every test is performed with precision, care, and the latest standards.
+                </p>
+                <ul class="text-gray-300 space-y-2 list-disc list-inside">
+                    <li>Experienced doctors in multiple specialties</li>
+                    <li>High-tech diagnostic equipment</li>
+                    <li>Continuous patient monitoring and support</li>
+                </ul>
+                <!-- Button aligned to left -->
+                <div class="mt-6">
+                    <a href="/booktest/Blood Test" class="inline-block bg-gradient-to-r from-green-500 to-green-700 text-white py-3 px-8 rounded-lg font-semibold hover:scale-105 transition-transform mb-[2px]">
+                        Book a Test Now
+                    </a>
+                </div>
+            </div>
+            <div class="lg:w-1/2 flex justify-center">
+                <!-- Technology & Health Illustration -->
+                <svg class="w-64 h-64 text-green-400" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Monitor + heartbeat + microscope -->
+                    <rect x="4" y="10" width="56" height="36" stroke="currentColor" stroke-width="2" rx="4"/>
+                    <path d="M8 36h48" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 24l6 8 8-16 6 12 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <rect x="26" y="46" width="12" height="6" stroke="currentColor" stroke-width="2" rx="1"/>
+                </svg>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

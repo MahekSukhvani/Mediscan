@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="bg-gray-900 min-h-screen font-[Poppins] text-white">
+
+    <div class="max-w-7xl mx-auto px-6 py-24">
+
+        <!-- Warm Welcome Section -->
+        <div class="flex flex-col lg:flex-row items-center gap-12 mb-24">
+            <!-- Content -->
+            <div class="lg:w-1/2 space-y-6">
+                <h1 class="text-5xl font-bold text-green-400">Welcome to MediScan</h1>
+                <p class="text-gray-300 text-lg">
+                    At MediScan, your health is our mission. We provide fast, reliable diagnostics and personalized guidance to help you stay healthy. From home sample collection to expert consultations, we are here to support you every step of the way.
+                </p>
+                <div class="space-x-4">
+                    <a href="/booktest/Blood Test" class="inline-block bg-gradient-to-r from-green-500 to-green-700 text-white py-3 px-8 rounded-lg font-semibold hover:scale-105 transition-transform">
+                        Book a Test
+                    </a>
+                    <a href="/about" class="inline-block bg-gray-800 text-green-400 py-3 px-8 rounded-lg font-semibold hover:bg-gray-700 transition-colors">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+            <!-- Illustration -->
+            <div class="lg:w-1/2 flex justify-center relative">
+                <svg class="w-64 h-64 text-green-400 opacity-80" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="10" width="56" height="36" rx="4"/>
+                    <path d="M8 36h48" stroke-linecap="round"/>
+                    <path d="M12 24l6 8 8-16 6 12 8-8" stroke-linecap="round"/>
+                    <rect x="26" y="46" width="12" height="6" rx="1"/>
+                </svg>
+                <span class="absolute -top-6 -left-6 w-6 h-6 rounded-full bg-green-400 opacity-50 animate-pulse"></span>
+                <span class="absolute -bottom-6 -right-6 w-8 h-8 rounded-full bg-green-400 opacity-40 animate-pulse"></span>
+            </div>
+        </div>
+
+        <div class="mb-24">
+    <h2 class="text-4xl font-bold text-green-400 text-center mb-12">Your Health Journey Starts Here</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div class="p-6 bg-gray-800 rounded-2xl shadow hover:scale-105 transition-transform">
+            <span class="text-green-400 text-5xl mb-4 inline-block">📝</span>
+            <h3 class="text-2xl font-semibold mb-2">Book a Test</h3>
+            <p class="text-gray-300">Easily schedule your test online at a time convenient for you.</p>
+        </div>
+        <div class="p-6 bg-gray-800 rounded-2xl shadow hover:scale-105 transition-transform">
+            <span class="text-green-400 text-5xl mb-4 inline-block">🔬</span>
+            <h3 class="text-2xl font-semibold mb-2">Get Results</h3>
+            <p class="text-gray-300">Receive fast and accurate reports with expert insights.</p>
+        </div>
+        <div class="p-6 bg-gray-800 rounded-2xl shadow hover:scale-105 transition-transform">
+            <span class="text-green-400 text-5xl mb-4 inline-block">💡</span>
+            <h3 class="text-2xl font-semibold mb-2">Take Action</h3>
+            <p class="text-gray-300">Follow personalized guidance to stay healthy and fit.</p>
+        </div>
+    </div>
+</div>
+
+
+        <!-- About Section -->
+        <div class="text-center mb-24">
+            <h2 class="text-4xl font-bold text-green-400 mb-6">About MediScan</h2>
+            <p class="text-gray-300 text-lg max-w-3xl mx-auto mb-6">
+                MediScan is dedicated to providing accessible, accurate, and timely healthcare services. Our advanced diagnostic technology and expert medical team ensure you get reliable results and personalized guidance, whether at home or in our labs.
+            </p>
+            <a href="/about" class="inline-block bg-gradient-to-r from-green-500 to-green-700 text-white py-3 px-8 rounded-lg font-semibold hover:scale-105 transition-transform">
+                Learn More
+            </a>
+        </div>
+
+       
+
+            <div class="mt-16 text-center">
+                <h3 class="text-3xl font-semibold text-green-400 mb-6">Daily Health Tip</h3>
+                <p class="text-gray-300 text-lg max-w-2xl mx-auto italic">
+                    "Stay hydrated and get at least 30 minutes of sunlight daily for a stronger immune system."
+                </p>
+            </div>
+        </div>
+
+        <!-- Fun Animated Illustration -->
+        <div class="flex justify-center relative mb-24">
+            <svg class="w-48 h-48 text-green-400 opacity-50 animate-bounce" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="32" cy="32" r="30"/>
+                <path d="M32 12v20l12 12" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+
+        
+        <!-- Bottom CTA Section -->
+        <div class="bg-green-700 rounded-2xl p-12 shadow-lg text-center">
+            <h2 class="text-3xl font-bold text-white mb-4">Take Charge of Your Health Today!</h2>
+            <p class="text-white mb-6">
+                Schedule your diagnostic tests and get precise results from our expert doctors.
+            </p>
+            <a href="/booktest/Blood Test" class="inline-block bg-gray-900 text-green-400 py-3 px-8 rounded-lg font-semibold hover:scale-105 transition-transform">
+                Book a Test Now
+            </a>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

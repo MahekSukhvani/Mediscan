@@ -1,0 +1,359 @@
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MediScan - Medical Dashboard</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+        <link rel="shortcut icon" href="/static/images/favicon.png" type="image/x-icon">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0d4f3c 100%);
+            }
+
+            .navbar-item {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                position: relative;
+                overflow: hidden;
+            }
+
+            .navbar-item::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.2), transparent);
+                transition: left 0.5s;
+            }
+
+            .navbar-item:hover::before {
+                left: 100%;
+            }
+
+            .navbar-item:hover {
+                background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
+            }
+
+            .navbar-item.active {
+                background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+            }
+
+            .navbar-item:hover i {
+                transform: scale(1.2) rotate(5deg);
+                color: #ffffff;
+            }
+
+            .navbar-item i {
+                transition: all 0.3s ease;
+            }
+
+            .floating-doctor {
+                animation: float 6s ease-in-out infinite;
+            }
+
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateY(0px) rotate(0deg);
+                }
+
+                25% {
+                    transform: translateY(-20px) rotate(2deg);
+                }
+
+                50% {
+                    transform: translateY(-10px) rotate(0deg);
+                }
+
+                75% {
+                    transform: translateY(-25px) rotate(-2deg);
+                }
+            }
+
+            .pulse-ring {
+                animation: pulseRing 2s infinite;
+            }
+
+            @keyframes pulseRing {
+                0% {
+                    transform: scale(0.8);
+                    opacity: 1;
+                }
+
+                100% {
+                    transform: scale(2.4);
+                    opacity: 0;
+                }
+            }
+
+            .heartbeat {
+                animation: heartbeat 2s infinite;
+            }
+
+            @keyframes heartbeat {
+
+                0%,
+                100% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.1);
+                }
+            }
+
+            .slide-in {
+                animation: slideIn 0.8s ease-out forwards;
+            }
+
+            @keyframes slideIn {
+                from {
+                    opacity: 0;
+                    transform: translateX(-100px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+
+            .glow-effect {
+                box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+                animation: glow 3s ease-in-out infinite alternate;
+            }
+
+            @keyframes glow {
+                from {
+                    box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+                }
+
+                to {
+                    box-shadow: 0 0 30px rgba(34, 197, 94, 0.6);
+                }
+            }
+
+            .medical-cross {
+                animation: rotate 10s linear infinite;
+            }
+
+            @keyframes rotate {
+                from {
+                    transform: rotate(0deg);
+                }
+
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .dna-helix {
+                animation: dnaRotate 4s ease-in-out infinite;
+            }
+
+            @keyframes dnaRotate {
+
+                0%,
+                100% {
+                    transform: rotateY(0deg);
+                }
+
+                50% {
+                    transform: rotateY(180deg);
+                }
+            }
+
+            .stethoscope-bounce {
+                animation: bounce 3s ease-in-out infinite;
+            }
+
+            @keyframes bounce {
+
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-15px);
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Animated Background Elements -->
+        <div class="fixed inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-20 right-20 text-green-500 opacity-20">
+                <i class="fas fa-plus medical-cross text-6xl"></i>
+            </div>
+            <div class="absolute bottom-32 left-20 text-green-400 opacity-15">
+                <i class="fas fa-dna dna-helix text-5xl"></i>
+            </div>
+            <div class="absolute top-1/2 right-32 text-green-600 opacity-10">
+                <i class="fas fa-stethoscope stethoscope-bounce text-7xl"></i>
+            </div>
+
+            <div class="absolute top-1/4 left-1/3">
+                <div class="w-4 h-4 bg-green-500 rounded-full opacity-30"></div>
+                <div class="w-4 h-4 bg-green-500 rounded-full absolute top-0 left-0 pulse-ring opacity-20"></div>
+            </div>
+            <div class="absolute bottom-1/4 right-1/4">
+                <div class="w-6 h-6 bg-green-400 rounded-full opacity-20"></div>
+                <div class="w-6 h-6 bg-green-400 rounded-full absolute top-0 left-0 pulse-ring opacity-15"></div>
+            </div>
+        </div>
+
+        <!-- Navbar -->
+        <nav
+            class="fixed top-0 left-0 right-0 h-20 bg-black bg-opacity-90 backdrop-blur-lg border-b border-green-500 border-opacity-30 slide-in z-50">
+            <div class="flex items-center justify-between h-full px-0">
+
+                <!-- Left Logo -->
+                <div class="flex items-center space-x-3 pl-6">
+                    <img src="YOUR_LOGO_URL_HERE" alt="MediScan Logo" class="w-12 h-12 rounded-xl object-contain"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-green-600 rounded-xl flex items-center justify-center glow-effect"
+                        style="display: none;">
+                        <i class="fas fa-heartbeat text-white text-xl heartbeat"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">MediScan</h1>
+                        <p class="text-green-400 text-xs">Healthcare Solutions</p>
+                    </div>
+                </div>
+
+                <!-- Center Nav -->
+                <div class="flex items-center space-x-2">
+                    <a href="/" 
+                    class="navbar-item flex items-center space-x-2 px-4 py-2 rounded-xl text-gray-300 hover:text-white font-medium">
+                        <i class="fas fa-home text-lg"></i><span>Home</span>
+                    </a>
+                    <a href="/about"
+                        class="navbar-item flex items-center space-x-2 px-4 py-2 rounded-xl text-gray-300 hover:text-white font-medium">
+                        <i class="fas fa-info-circle text-lg"></i><span>About Us</span>
+                    </a>
+                    <!-- Book Test Dropdown -->
+                    <div class="relative inline-block" id="bookTestContainer">
+                        <button id="bookTestBtn"
+                            class="flex items-center space-x-2 px-4 py-2 rounded-xl text-gray-300 hover:text-white font-medium transition-colors duration-200">
+                            <i class="fas fa-calendar-plus text-lg"></i>
+                            <span>Book Test</span>
+                            <svg class="w-3 h-3 ml-1 text-gray-300 transition-transform duration-200" fill="none"
+                                stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                                </path>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown Menu -->
+                        <div id="bookTestDropdown"
+                            class="hidden absolute left-1/2 transform -translate-x-1/2 mt-2 bg-gray-800 text-white rounded-xl shadow-xl p-4 z-50 w-max grid grid-cols-4 gap-4 min-w-[600px]">
+                            <a href="{% url 'booktest' 'Blood Test' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Blood Test </a>
+                            <a href="{% url 'booktest' 'Diabetes Checkup' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Diabetes Checkup </a>
+                            <a href="{% url 'booktest' 'Thyroid Test' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Thyroid Test </a>
+                            <a href="{% url 'booktest' 'Kidney Test' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Kidney Test </a>
+                            <a href="{% url 'booktest' 'Full Body checkup' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Full Body checkup </a>
+                            <a href="{% url 'booktest' 'Liver Test' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Liver Test </a>
+                            <a href="{% url 'booktest' 'Heart checkup' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Heart checkup </a>
+                            <a href="{% url 'booktest' 'Vitamin Test' %}" 
+                            class="px-4 py-2 hover:bg-gray-700 rounded-lg transition-colors text-center">
+                            Vitamin Test </a>
+                        </div>
+                    </div>
+                    <a href="/our_doctors"
+                        class="navbar-item flex items-center space-x-2 px-4 py-2 rounded-xl text-gray-300 hover:text-white font-medium">
+                        <i class="fas fa-file-medical-alt text-lg"></i><span>Our Doctors</span>
+                    </a>
+                    <a href="/contact"
+                        class="navbar-item flex items-center space-x-2 px-4 py-2 rounded-xl text-gray-300 hover:text-white font-medium">
+                        <i class="fas fa-phone-alt text-lg"></i><span>Contact Us</span>
+                    </a>
+                </div>
+
+                <!-- Right Section -->
+                <div class="flex items-center space-x-4 pr-6">
+                    {% if user is none %}
+                    <a href="/login"
+                        class="px-6 py-2 rounded-xl font-medium text-black flex items-center transition-all duration-300 hover:shadow-lg hover:scale-105"
+                        style="background-color: #33b80f;">
+                        <i class="fas fa-sign-in-alt mr-2"></i> Login
+                    </a>
+                    {% else %}
+                    <div class="relative inline-block text-left mr-6">
+                        <button id="settingsBtn"
+                            class="w-14 h-14 rounded-full bg-gray-800 text-white flex items-center justify-center hover:bg-gray-700">
+                            <i class="fas fa-cog text-2xl"></i>
+                        </button>
+
+                        <div id="dropdownMenu" class="hidden absolute right-0 mt-2 w-36 bg-white rounded-lg shadow-lg z-50">
+                            <a href="/profile"
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 flex items-center space-x-2">
+                                <i class="fas fa-user"></i><span>Profile</span>
+                            </a>
+                            <a href="/userlogout"
+                                class="block px-4 py-2 text-gray-700 hover:bg-gray-100 flex items-center space-x-2">
+                                <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+
+
+        <main class="pt-20 min-h-screen">
+            {% block content %}{% endblock %}
+        </main>
+
+
+
+        <script>
+            const btn = document.getElementById('bookTestBtn');
+            const dropdown = document.getElementById('bookTestDropdown');
+            const container = document.getElementById('bookTestContainer');
+
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                dropdown.classList.toggle('hidden');
+            });
+
+            // Close dropdown if clicked outside
+            window.addEventListener('click', () => {
+                dropdown.classList.add('hidden');
+            });
+        </script>
+
+    </body>
+
+
+
+    </html>
